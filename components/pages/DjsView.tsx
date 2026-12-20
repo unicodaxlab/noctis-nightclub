@@ -170,7 +170,7 @@ export function DjsView() {
                     initial={{ opacity: 0, scale: 1.06 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
                   >
                     <Photo src={hovered.image} alt={`${hovered.name} (stock photo)`} sizes="40vw" tint="deep" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent" />

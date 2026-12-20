@@ -85,7 +85,7 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 1.02 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }}
               >
                 <Image src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" />
               </motion.div>

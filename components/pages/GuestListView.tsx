@@ -28,7 +28,7 @@ function MemberCard({ name, eventTitle, guests, reference }: { name: string; eve
     <motion.div
       initial={{ rotateX: 20, opacity: 0, y: 30 }}
       animate={{ rotateX: 0, opacity: 1, y: 0 }}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] as const }}
       style={{ transformPerspective: 1200 }}
       className="relative aspect-[1.586/1] w-full max-w-md overflow-hidden rounded-[1.75rem] border border-lilac/30 shadow-[0_40px_100px_-30px_rgb(139_92_246/0.8)]"
     >

@@ -61,7 +61,7 @@ export function Accordion({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }}
                   className="overflow-hidden"
                 >
                   <div className="max-w-2xl pb-6 pr-12 leading-relaxed text-mist">{item.content}</div>

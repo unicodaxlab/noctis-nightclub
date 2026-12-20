@@ -74,7 +74,7 @@ export function Modal({ open, onClose, title, children, className, size = "md" }
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }}
             className={cn(
               "relative max-h-[92svh] w-full overflow-y-auto rounded-t-3xl border border-line bg-dusk p-6 shadow-2xl shadow-black focus:outline-none sm:rounded-3xl sm:p-8",
               size === "lg" ? "sm:max-w-3xl" : "sm:max-w-lg",

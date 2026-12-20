@@ -31,7 +31,7 @@ export function LogoMark({ className, animated = false }: { className?: string; 
           mask="url(#noctis-crescent)"
           initial={{ opacity: 0, rotate: -40 }}
           animate={{ opacity: 1, rotate: 0 }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] as const }}
           style={{ transformOrigin: "20px 20px" }}
         />
       ) : (
@@ -63,7 +63,7 @@ export function AnimatedWordmark({ className }: { className?: string }) {
             key={i}
             initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, delay: 0.3 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.9, delay: 0.3 + i * 0.08, ease: [0.22, 1, 0.36, 1] as const }}
           >
             {l}
           </motion.span>

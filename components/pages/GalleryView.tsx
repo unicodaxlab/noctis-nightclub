@@ -29,7 +29,7 @@ export function GalleryView() {
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] as const }}
               className="mt-6 font-display text-[clamp(4.5rem,17vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.06em]"
             >
               NIGHT<span className="font-serif font-normal italic tracking-[-0.02em] text-lilac">s</span>
