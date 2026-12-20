@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/*
+  NOCTIS design system — "Midnight Purple & Black"
+  VOICE   atmospheric editorial: velvet dark, fine hairlines, big type
+  ANCHOR  midnight purple (#1c1033 → #2a1752) on true black
+  ACCENT  electric violet #8b5cf6 + lilac #c4b5fd; neon pink #ff2d75 only for urgency (limited / sold out)
+  TYPE    Syne (display) · Inter (body) · Instrument Serif italic (editorial accents)
+*/
+
+@theme {
+  --color-ink: #050409;
+  --color-night: #0b0814;
+  --color-dusk: #130d20;
+  --color-plum: #1c1033;
+  --color-midnight: #2a1752;
+  --color-violet: #8b5cf6;
+  --color-orchid: #a78bfa;
+  --color-lilac: #c4b5fd;
+  --color-rose: #ff2d75;
+  --color-mist: #a1a1aa;
+  --color-fog: #d4d4d8;
+  --color-line: rgb(196 181 253 / 0.12);
+
+  --font-display: var(--font-syne), "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", ui-serif, Georgia, serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-scroll-dot: scroll-dot 2.2s var(--ease-lux) infinite;
+  --animate-beam: beam 9s ease-in-out infinite alternate;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scroll-dot {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(18px); opacity: 0; }
+  }
+  @keyframes beam {
+    from { transform: translateX(-12%) rotate(-8deg); opacity: 0.45; }
+    to { transform: translateX(12%) rotate(6deg); opacity: 0.8; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  input, select, textarea, button { font: inherit; }
+  /* Grid items never force the page wider than the viewport */
+  .grid > * { min-width: 0; }
+  /* Native date pickers render light icons on dark UI */
+  input[type="date"] { color-scheme: dark; }
+  select option { background: var(--color-dusk); color: #fff; }
+}
+
+/* Film-grain texture laid over the whole site for a photographic finish */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@utility container-lux {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  font-size: clamp(3.25rem, 11vw, 10.5rem);
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.5rem, 6.5vw, 5.75rem);
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+}
+
+@utility label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(196 181 253 / 0.55);
+}
+
+@utility glass {
+  background: rgb(19 13 32 / 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(196 181 253 / 0.12);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Masonry columns for the gallery */
+@utility masonry {
+  column-gap: 1rem;
+  columns: 2 220px;
+  @media (min-width: 1024px) { columns: 3 280px; }
+  @media (min-width: 1440px) { columns: 4 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Concept notice (unicodax Lab): a strip pinned to the bottom of every page.
+   Anything else pinned to the bottom is lifted by the strip height (--cn) so nothing is hidden. */
+:root{--cn:36px}
+@media (max-width:640px){:root{--cn:52px}}
+.concept-note{position:fixed;left:0;right:0;bottom:0;height:var(--cn);display:flex;align-items:center;justify-content:center;z-index:55;background:#111;color:#f5f5f5;font:13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:0 14px}
+@media (max-width:640px){.concept-note{font-size:11px;padding:0 10px}}
+body{padding-bottom:var(--cn)}
+.fixed.bottom-0{bottom:var(--cn)!important}
+.fixed.bottom-3{bottom:calc(var(--cn) + .75rem)!important}
+.fixed.bottom-4{bottom:calc(var(--cn) + 1rem)!important}
+.fixed.bottom-5{bottom:calc(var(--cn) + 1.25rem)!important}
+.fixed.bottom-16{bottom:calc(var(--cn) + 4rem)!important}
+.fixed.bottom-6{bottom:calc(var(--cn) + 1.5rem)!important}
+.fixed.bottom-20{bottom:calc(var(--cn) + 5rem)!important}
+.fixed.bottom-32{bottom:calc(var(--cn) + 8rem)!important}
