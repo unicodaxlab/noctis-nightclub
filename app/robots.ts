@@ -4,7 +4,7 @@ import { venue } from "@/config/venue";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", disallow: "/" } // concept site: keep out of search engines,
+    rules: { userAgent: "*", disallow: "/" }, // concept site: keep out of search engines
     sitemap: `${venue.siteUrl.replace(/\/$/, "")}/sitemap.xml`,
   };
 }
